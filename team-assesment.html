@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Diagnóstico de Time - Liderança Técnica</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 1.5rem;
+      background: #f5f5f7;
+      color: #222;
+    }
+
+    h1, h2, h3 {
+      margin-top: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-top: 1.5rem;
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin-top: 1rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .section {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .section:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .question-group {
+      margin-bottom: 0.75rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      background: #fafafa;
+    }
+
+    .question-title {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      margin-top: 0.25rem;
+    }
+
+    label {
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: #666;
+      margin-bottom: 0.4rem;
+    }
+
+    .controls {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      padding: 0.6rem 1.1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      background: #1d4bfa;
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #e5e5e5;
+      color: #222;
+    }
+
+    .results {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border-radius: 8px;
+      background: #f0f4ff;
+      border: 1px solid #d0dcff;
+    }
+
+    .results h2 {
+      margin-top: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.4rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-left: 0.35rem;
+    }
+
+    .badge-critico {
+      background: #ffe5e5;
+      color: #b00020;
+    }
+
+    .badge-atencao {
+      background: #fff4d6;
+      color: #8a6a00;
+    }
+
+    .badge-saudavel {
+      background: #e4ffe8;
+      color: #137333;
+    }
+
+    .result-line {
+      margin-bottom: 0.3rem;
+      font-size: 0.95rem;
+    }
+
+    .result-comment {
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    .meta-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .meta-info input {
+      padding: 0.3rem 0.4rem;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 0.75rem;
+      }
+
+      .container {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Diagnóstico de Time para Liderança Técnica</h1>
+    <p style="font-size:0.9rem; color:#555;">
+      Use este formulário para fazer um diagnóstico rápido de um time nos primeiros dias como líder.
+      Para cada linha, marque apenas a opção que mais representa a realidade atual.
+    </p>
+
+    <div class="meta-info">
+      <input type="text" id="teamName" placeholder="Nome do time (opcional)" />
+      <input type="text" id="date" placeholder="Data (ex: 18/11/2025)" />
+      <input type="text" id="leaderName" placeholder="Seu nome (opcional)" />
+    </div>
+
+    <!-- Seção geral -->
+    <div class="section">
+      <h2>1. Visão geral da entrega do time</h2>
+      <p class="hint">Foto rápida da maturidade de entrega antes de olhar métricas formais.</p>
+
+      <div class="question-group">
+        <div class="question-title">Frequência de entregas visíveis para o negócio</div>
+        <div class="options">
+          <label>
+            <input type="checkbox" data-group="geral_entregas" data-score="0" data-area="geral" />
+            Quase nunca entregamos algo perceptível para o negócio (intervalos maiores que 1 mês).
+          </label>
+          <label>
+            <input type="checkbox" data-group="geral_entregas" data-score="1" data-area="geral" />
+            Entregamos algumas coisas por mês, mas sem muita previsibilidade.
+          </label>
+          <label>
+            <input type="checkbox" data-group="geral_entregas" data-score="2" data-area="geral" />
+            Entregamos valor com frequência (toda semana ou a cada 2 semanas) com alguma previsibilidade.
+          </label>
+        </div>
+      </div>
+
+      <div class="question-group">
+        <div class="question-title">Clareza de prioridades</div>
+        <div class="options">
+          <label>
+            <input type="checkbox" data-group="geral_prioridades" data-score="0" data-area="geral" />
+            O time não sabe exatamente o que é prioridade agora.
+          </label>
+          <label>
+            <input type="checkbox" data-group="geral_prioridades" data-score="1" data-area="geral" />
+            Existe uma ideia de prioridade, mas muda com frequência ou não é bem comunicada.
+          </label>
+          <label>
+            <input type="checkbox" data-group="geral_prioridades" data-score="2" data-area="geral" />
+            As prioridades são claras e bem comunicadas para todo o time.
+          </label>
+        </div>
+      </div>
+
+      <div class="question-group">
+        <div class="question-title">Ownership das áreas e sistemas</div>
+        <div class="options">
+          <label>
+            <input type="checkbox" data-group="geral_ownership" data-score="0" data-area="geral" />
+            Ninguém sabe quem é responsável por quê, tudo vira responsabilidade de todos.
+          </label>
+          <label>
+            <input type="checkbox" data-group="geral_ownership" data-score="1" data-area="geral" />
+            Alguns donos são claros, mas ainda há zonas cinzentas de responsabilidade.
+          </label>
+          <label>
+            <input type="checkbox" data-group="geral_ownership" data-score="2" data-area="geral" />
+            Ownership está bem definido por sistemas, áreas ou funcionalidades.
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- DORA -->
+    <div class="section">
+      <h2>2. DORA - Fluxo de entrega e estabilidade</h2>
+      <p class="hint">Foque na percepção real do time, não em números perfeitos.</p>
+
+      <div class="question-group">
+        <div class="question-title">Frequência de deploy</div>
+        <div class="options">
+          <label>
+            <input type="checkbox" data-group="dora_deploy" data-score="0" data-area="dora" />
+            Menos de 1 deploy por mês.
+          </label>
+          <label>
+            <input type="checkbox" data-group="dora_deploy" data-score="1" data-area="dora" />
+            Deploy algumas vezes por mês.
+          </label>
+          <label>
+            <input type="checkbox" data-group="dora_deploy" data-score="2" data-area="dora" />
+            Deploy pelo menos 1 vez por semana (ou mais frequente).
+          </label>
+        </div>
+      </div>
+
+      <div class="question-group">
+        <div class="question-title">Lead time para mudanças</div>
+        <div class="options">
+          <label>
+            <input type="checkbox" data-group="dora_leadtime" data-score="0" data-area="dora" />
+            Leva semanas ou meses entre começar algo e chegar em produção.
+          </label>
+          <label>
+            <input type="checkbox" data-group="dora_leadtime" data-score="1" data-area="dora" />
+            Em geral leva alguns dias até uma mudança chegar em produção.
+          </label>
+          <label>
+            <input type="checkbox" data-group="dora_leadtime" data-score="2" data-area="dora" />
+            Mudanças simples chegam em produção em horas ou 1 dia.
+          </label>
+        </div>
+      </div>
+
+      <div class="question-group">
+        <div class="question-title">Tempo de recuperação de falhas (MTTR)</div>
+        <div class="options">
+          <label>
+            <input type="checkbox" data-group="dora_mttr" data-score="0" data-area="dora" />
+            Quando algo quebra, leva muitas horas (ou dias) para voltar ao normal.
+          </label>
+          <label>
+            <input type="checkbox" data-group="dora_mttr" data-score="1" data-area="dora" />
+            Em geral recuperamos em poucas horas.
+          </label>
+          <label>
+            <input type="checkbox" data-group="dora_mttr" data-score="2" data-area="dora" />
+            Normalmente recuperamos em minutos ou menos de 1 hora.
+          </label>
+        </div>
+      </div>
+
+      <div class="question-group">
+        <div class="question-title">Taxa de falhas em produção</div>
+        <div class="options">
+          <label>
+            <input type="checkbox" data-group="dora_falhas" data-score="0" data-area="dora" />
+            Mudanças em produção frequentemente geram incidentes ou bugs graves.
+          </label>
+          <label>
+            <input type="checkbox" data-group="dora_falhas" data-score="1" data-area="dora" />
+            De vez em quando uma mudança gera problemas relevantes.
+          </label>
+          <label>
+            <input type="checkbox" data-group="dora_falhas" data-score="2" data-area="dora" />
+            Raramente uma mudança causa incidente relevante em produção.
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPACE -->
+    <div class="section">
+      <h2>3. SPACE - Pessoas, fluxo e colaboração</h2>
+      <p class="hint">Olhar para o lado humano e de colaboração do time.</p>
+
+      <h3>3.1 S - Satisfação e bem estar</h3>
+      <div class="question-group">
+        <div class="question-title">Clima do time</div>
+        <div class="options">
+          <label>
+            <input type="checkbox" data-group="space_satisfacao" data-score="0" data-area="space" />
+            O time parece exausto, desmotivado ou cínico na maior parte do tempo.
+          </label>
+          <label>
+            <input type="checkbox" data-group="space_satisfacao" data-score="1" data-area="space" />
+            O clima é neutro, algumas pessoas bem, outras bem frustradas.
+          </label>
+          <label>
+            <input type="checkbox" data-group="space_satisfacao" data-score="2" data-area="space" />
+            O time parece engajado e acredita no trabalho que está fazendo.
+          </label>
+        </div>
+      </div>
+
+      <h3>3.2 P - Performance</h3>
+      <div class="question-group">
+        <div class="question-title">Previsibilidade das entregas</div>
+        <div class="options">
+          <label>
+            <input type="checkbox" data-group="space_performance" data-score="0" data-area="space" />
+            As entregas quase nunca acontecem no prazo ou como combinado.
+          </label>
+          <label>
+            <input type="checkbox" data-group="space_performance" data-score="1" data-area="space" />
+            Algumas entregas são previsíveis, outras atrasam bastante.
+          </label>
+          <label>
+            <input type="checkbox" data-group="space_performance" data-score="2" data-area="space" />
+            O time geralmente entrega o que promete com boa previsibilidade.
+          </label>
+        </div>
+      </div>
+
+      <h3>3.3 A - Atividade</h3>
+      <div class="question-group">
+        <div class="question-title">Trabalho em progresso (WIP) e foco</div>
+        <div class="options">
+          <label>
+            <input type="checkbox" data-group="space_atividade" data-score="0" data-area="space" />
+            Muitas tarefas abertas por pessoa, muita troca de contexto, nada termina.
+          </label>
+          <label>
+            <input type="checkbox" data-group="space_atividade" data-score="1" data-area="space" />
+            Um pouco de desorganização, mas as coisas eventualmente andam.
+          </label>
+          <label>
+            <input type="checkbox" data-group="space_atividade" data-score="2" data-area="space" />
+            O WIP é controlado, as pessoas geralmente focam até terminar algo.
+          </label>
+        </div>
+      </div>
+
+      <h3>3.4 C - Comunicação e colaboração</h3>
+      <div class="question-group">
+        <div class="question-title">Nível de colaboração</div>
+        <div class="options">
+          <label>
+            <input type="checkbox" data-group="space_comunicacao" data-score="0" data-area="space" />
+            Cada pessoa trabalha isolada, há silos e pouca troca.
+          </label>
+          <label>
+            <input type="checkbox" data-group="space_comunicacao" data-score="1" data-area="space" />
+            Há colaboração pontual, mas ainda existem silos ou conflitos mal resolvidos.
+          </label>
+          <label>
+            <input type="checkbox" data-group="space_comunicacao" data-score="2" data-area="space" />
+            O time colabora bem, conversa sobre problemas e decide junto com respeito.
+          </label>
+        </div>
+      </div>
+
+      <h3>3.5 E - Eficiência e fluxo</h3>
+      <div class="question-group">
+        <div class="question-title">Fluxo de trabalho</div>
+        <div class="options">
+          <label>
+            <input type="checkbox" data-group="space_fluxo" data-score="0" data-area="space" />
+            Interrupções o tempo todo, retrabalho frequente, muita sensação de apagar incêndio.
+          </label>
+          <label>
+            <input type="checkbox" data-group="space_fluxo" data-score="1" data-area="space" />
+            Às vezes o fluxo é bom, às vezes é bem caótico.
+          </label>
+          <label>
+            <input type="checkbox" data-group="space_fluxo" data-score="2" data-area="space" />
+            O fluxo parece estável, com poucos bloqueios e boa eficiência.
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controles -->
+    <div class="controls">
+      <button class="btn-primary" type="button" onclick="calcularPontuacao()">Calcular pontuação</button>
+      <button class="btn-secondary" type="button" onclick="limparFormulario()">Limpar</button>
+    </div>
+
+    <!-- Resultados -->
+    <div class="results" id="results">
+      <h2>Resultado</h2>
+      <div class="result-line" id="overallScore">Pontuação geral: -</div>
+      <div class="result-line" id="doraScore">Pontuação DORA: -</div>
+      <div class="result-line" id="spaceScore">Pontuação SPACE: -</div>
+      <div class="result-comment" id="comment">
+        Preencha as opções e clique em "Calcular pontuação" para ver o diagnóstico.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function classificar(percentual) {
+      if (isNaN(percentual)) return { label: "sem dados", classe: "" };
+      if (percentual < 40) return { label: "Crítico", classe: "badge badge-critico" };
+      if (percentual < 70) return { label: "Atenção", classe: "badge badge-atencao" };
+      return { label: "Saudável", classe: "badge badge-saudavel" };
+    }
+
+    function calcularPontuacao() {
+      const checkboxes = document.querySelectorAll('input[type="checkbox"][data-group]');
+      const groups = {};
+
+      checkboxes.forEach(cb => {
+        const group = cb.dataset.group;
+        const area = cb.dataset.area || "geral";
+        const score = Number(cb.dataset.score);
+
+        if (!groups[group]) {
+          groups[group] = { value: 0, max: 0, area };
+        }
+
+        // max possível do grupo
+        if (score > groups[group].max) {
+          groups[group].max = score;
+        }
+
+        // valor escolhido: considera o maior score marcado no grupo
+        if (cb.checked && score > groups[group].value) {
+          groups[group].value = score;
+        }
+      });
+
+      const totals = {
+        overall: { total: 0, max: 0 },
+        dora: { total: 0, max: 0 },
+        space: { total: 0, max: 0 }
+      };
+
+      Object.values(groups).forEach(g => {
+        totals.overall.total += g.value;
+        totals.overall.max += g.max;
+
+        if (g.area === "dora") {
+          totals.dora.total += g.value;
+          totals.dora.max += g.max;
+        } else if (g.area === "space") {
+          totals.space.total += g.value;
+          totals.space.max += g.max;
+        }
+      });
+
+      const overallPercent = totals.overall.max > 0 ? Math.round((totals.overall.total / totals.overall.max) * 100) : NaN;
+      const doraPercent = totals.dora.max > 0 ? Math.round((totals.dora.total / totals.dora.max) * 100) : NaN;
+      const spacePercent = totals.space.max > 0 ? Math.round((totals.space.total / totals.space.max) * 100) : NaN;
+
+      const overallClass = classificar(overallPercent);
+      const doraClass = classificar(doraPercent);
+      const spaceClass = classificar(spacePercent);
+
+      const overallEl = document.getElementById("overallScore");
+      const doraEl = document.getElementById("doraScore");
+      const spaceEl = document.getElementById("spaceScore");
+      const commentEl = document.getElementById("comment");
+
+      overallEl.innerHTML = `Pontuação geral: ${
+        isNaN(overallPercent) ? "sem dados" : overallPercent + "%"
+      } ${!isNaN(overallPercent) ? `<span class="${overallClass.classe}">${overallClass.label}</span>` : ""}`;
+
+      doraEl.innerHTML = `DORA: ${
+        isNaN(doraPercent) ? "sem dados" : doraPercent + "%"
+      } ${!isNaN(doraPercent) ? `<span class="${doraClass.classe}">${doraClass.label}</span>` : ""}`;
+
+      spaceEl.innerHTML = `SPACE: ${
+        isNaN(spacePercent) ? "sem dados" : spacePercent + "%"
+      } ${!isNaN(spacePercent) ? `<span class="${spaceClass.classe}">${spaceClass.label}</span>` : ""}`;
+
+      let comentario = "";
+
+      if (!isNaN(overallPercent)) {
+        if (overallPercent < 40) {
+          comentario += "Foto geral indica um time em estado crítico. Foque em estabilizar fluxo de entrega e clima do time antes de buscar otimização fina.\n";
+        } else if (overallPercent < 70) {
+          comentario += "Foto geral indica um time em estado de atenção. Já há base para entregar, mas existem pontos claros de gargalo onde a liderança pode atuar.\n";
+        } else {
+          comentario += "Foto geral indica um time relativamente saudável. O papel da liderança é refinar governança, autonomia e alinhamento com o negócio.\n";
+        }
+      }
+
+      if (!isNaN(doraPercent)) {
+        comentario += "\nDORA: ";
+        if (doraPercent < 40) {
+          comentario += "fluxo de entrega e estabilidade ainda são fracos. Vale priorizar pipeline, automação, observabilidade e fatiamento melhor das mudanças.";
+        } else if (doraPercent < 70) {
+          comentario += "fluxo de entrega é ok mas ainda instável. Busque reduzir variabilidade de lead time e melhorar recuperação de falhas.";
+        } else {
+          comentario += "fluxo de entrega e estabilidade estão em um bom nível. Dá para usar isso como base para aumentar ambição de produto.";
+        }
+      }
+
+      if (!isNaN(spacePercent)) {
+        comentario += "\n\nSPACE: ";
+        if (spacePercent < 40) {
+          comentario += "sinais fortes de problema humano ou de colaboração. Liderança precisa atacar comunicação, confiança e foco antes de puxar mais demanda.";
+        } else if (spacePercent < 70) {
+          comentario += "há ruídos em clima, colaboração ou foco. Pequenas mudanças em processo e comunicação podem destravar bastante o time.";
+        } else {
+          comentario += "clima e colaboração parecem bons. Isso dá espaço para elevar o nível técnico e de responsabilidade sem quebrar o time.";
+        }
+      }
+
+      if (comentario.trim() === "") {
+        comentario = "Preencha as opções e clique em \"Calcular pontuação\" para ver o diagnóstico.";
+      }
+
+      commentEl.textContent = comentario;
+    }
+
+    function limparFormulario() {
+      const checkboxes = document.querySelectorAll('input[type="checkbox"][data-group]');
+      checkboxes.forEach(cb => cb.checked = false);
+
+      document.getElementById("overallScore").textContent = "Pontuação geral: -";
+      document.getElementById("doraScore").textContent = "Pontuação DORA: -";
+      document.getElementById("spaceScore").textContent = "Pontuação SPACE: -";
+      document.getElementById("comment").textContent =
+        "Preencha as opções e clique em \"Calcular pontuação\" para ver o diagnóstico.";
+    }
+  </script>
+</body>
+</html>
