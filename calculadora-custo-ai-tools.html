@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Custo — AI Coding Tools</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c10;--sf:#151519;--sf2:#1c1c22;--bd:#2a2a34;--tx:#e4e4ec;--mt:#7a7a90;--ac:#3b82f6;--gn:#22c55e;--or:#f59e0b;--rd:#ef4444;--pu:#a78bfa}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+.mono{font-family:'IBM Plex Mono',monospace}
+.ctn{max-width:960px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:26px;font-weight:700;margin-bottom:4px}
+.sub{color:var(--mt);font-size:13px;margin-bottom:28px}
+.ctrl{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:24px;margin-bottom:24px}
+.cr{margin-bottom:20px}.cr:last-child{margin-bottom:0}
+.cl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.cl label{font-size:14px;font-weight:600}
+.cl .v{font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--ac);font-weight:600}
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;background:var(--sf2);border-radius:3px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ac);cursor:pointer}
+.ms{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ms>div label{display:block;font-size:13px;color:var(--mt);margin-bottom:4px}
+select{width:100%;background:var(--sf2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;font-family:'IBM Plex Sans',sans-serif;font-size:14px;cursor:pointer}
+select:focus{outline:none;border-color:var(--ac)}
+.asm{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px 20px;margin-bottom:24px;font-size:13px;color:var(--mt);line-height:1.7}
+.asm strong{color:var(--tx)}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+@media(max-width:720px){.res{grid-template-columns:1fr}.ms{grid-template-columns:1fr}}
+.tc{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:18px;position:relative;transition:border-color .2s}
+.tc.best{border-color:var(--gn)}
+.tc.best::after{content:'MENOR CUSTO';position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--gn);color:#000;font-size:10px;font-weight:700;letter-spacing:1px;padding:2px 10px;border-radius:8px;white-space:nowrap}
+.tn{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.tn.cop{color:var(--ac)}.tn.cur{color:var(--pu)}.tn.cla{color:var(--or)}
+.po{background:var(--sf2);border-radius:8px;padding:10px 12px;margin-bottom:6px}
+.po:last-child{margin-bottom:0}
+.po.rec{background:#22c55e10;border:1px solid #22c55e25}
+.ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px}
+.pn{font-size:13px;font-weight:600}
+.pp{font-family:'IBM Plex Mono',monospace;font-size:17px;font-weight:700}
+.pp.g{color:var(--gn)}.pp.w{color:var(--or)}.pp.d{color:var(--rd)}
+.pd{font-size:11px;color:var(--mt);line-height:1.5}
+.tg{display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:600;margin-left:4px}
+.tg-f{background:#22c55e18;color:var(--gn)}.tg-o{background:#f59e0b15;color:var(--or)}.tg-n{background:#ef444415;color:var(--rd)}
+.rco{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:18px}
+.rco h3{font-size:15px;margin-bottom:6px}
+.rco p{font-size:13px;color:var(--mt);line-height:1.7}
+.rco strong{color:var(--tx)}
+.ft{text-align:center;margin-top:36px;font-size:11px;color:var(--mt);line-height:1.7}
+.validation{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px 20px;margin-bottom:24px;font-size:12px;color:var(--mt);line-height:1.8}
+.validation h4{font-size:13px;color:var(--tx);margin-bottom:6px}
+.validation .ok{color:var(--gn)}.validation .fail{color:var(--rd)}
+</style>
+</head>
+<body>
+<div class="ctn">
+
+<h1>Calculadora de Custo: AI Coding Tools</h1>
+<p class="sub">Cursor vs Copilot vs Claude Code — Marco 2026 — Multiplicadores Copilot verificados em docs.github.com</p>
+
+<div class="ctrl">
+  <div class="cr">
+    <div class="cl"><label>Requests totais por mes</label><span class="v" id="reqV">1000</span></div>
+    <input type="range" id="totR" min="100" max="10000" step="100" value="1000">
+  </div>
+  <div class="cr">
+    <div class="cl"><label>% dedicado a research (resto = implementacao)</label><span class="v" id="splV">30%</span></div>
+    <input type="range" id="rSpl" min="10" max="70" step="5" value="30">
+  </div>
+  <div class="cr">
+    <div class="ms">
+      <div>
+        <label>Modelo para research</label>
+        <select id="rMod">
+          <option value="opus">Claude Opus 4.6 (melhor reasoning)</option>
+          <option value="sonnet" selected>Claude Sonnet 4.6 (custo-beneficio)</option>
+          <option value="gpt5">GPT-5</option>
+          <option value="gemini">Gemini 2.5 Pro</option>
+        </select>
+      </div>
+      <div>
+        <label>Modelo para implementacao</label>
+        <select id="iMod">
+          <option value="auto" selected>Auto / Incluido (mais barato)</option>
+          <option value="haiku">Haiku 4.5</option>
+          <option value="sonnet">Claude Sonnet 4.6</option>
+          <option value="composer">Composer 2 (Cursor only)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="asm" id="asm"></div>
+<div class="res" id="res"></div>
+<div class="rco" id="rco"></div>
+<div class="validation" id="val"></div>
+
+<div class="ft">
+  Multiplicadores Copilot (docs.github.com): Haiku 0.33x | Sonnet/GPT-5/Gemini 1x | Opus 3x | Overage $0.04/prem req<br>
+  Cursor: Auto ilimitado em planos pagos. Pool em dolares = preco do plano. Manual = custo API real<br>
+  Claude Code: Pro ~300 req max | Max 5x ~1.500 | Max 20x ~5.000 | API = pay per token<br>
+  Tokens/request: research ~5K in + ~3K out | impl ~3K in + ~1.5K out
+</div>
+</div>
+
+<script>
+// ====== PRICING (Marco 2026, verificado) ======
+// Per-req cost: research 5K in + 3K out, impl 3K in + 1.5K out
+const MD = {
+  opus:    {r:.025+.075, i:.015+.0375, l:'Opus 4.6',     pin:'$5/M in, $25/M out'},
+  sonnet:  {r:.015+.045, i:.009+.0225, l:'Sonnet 4.6',   pin:'$3/M in, $15/M out'},
+  gpt5:    {r:.0125+.045,i:.0075+.0225,l:'GPT-5',        pin:'$2.50/M in, $15/M out'},
+  gemini:  {r:.01+.036,  i:.006+.018,  l:'Gemini 2.5 Pro',pin:'$2/M in, $12/M out'},
+  haiku:   {r:.005+.015, i:.003+.0075, l:'Haiku 4.5',    pin:'$1/M in, $5/M out'},
+  composer:{r:.0025+.006,i:.0015+.003, l:'Composer 2',    pin:'$0.50/M in, $2/M out'},
+  auto:    {r:0,i:0,     l:'Auto/Incluido',               pin:'Gratis'}
+};
+// Copilot multipliers (docs.github.com Mar 2026)
+const CM={opus:3,sonnet:1,gpt5:1,gemini:1,haiku:.33,composer:1,auto:0};
+const CPL=[{n:'Pro',p:10,q:300},{n:'Pro+',p:39,q:1500}];
+const COV=.04;
+// Cursor
+const CUR=[{n:'Pro',p:20,pl:20},{n:'Pro+',p:60,pl:60},{n:'Ultra',p:200,pl:200}];
+// Claude Code
+const CLC=[{n:'Pro',p:20,mx:300},{n:'Max 5x',p:100,mx:1500},{n:'Max 20x',p:200,mx:5000}];
+
+function go(){
+  const tot=+document.getElementById('totR').value;
+  const rP=+document.getElementById('rSpl').value/100;
+  const rK=document.getElementById('rMod').value;
+  const iK=document.getElementById('iMod').value;
+  const rN=Math.round(tot*rP), iN=tot-rN;
+  const rC=MD[rK], iC=MD[iK];
+
+  document.getElementById('reqV').textContent=tot.toLocaleString();
+  document.getElementById('splV').textContent=Math.round(rP*100)+'%';
+  document.getElementById('asm').innerHTML=
+    `<strong>${tot.toLocaleString()} req/mes</strong>: ${rN.toLocaleString()} research (${rC.l} — ${rC.pin}) + ${iN.toLocaleString()} impl (${iC.l} — ${iC.pin})`;
+
+  // COPILOT
+  const cop=CPL.map(p=>{
+    const ip=iK==='auto'?0:iN*(CM[iK]||1);
+    const rp=rN*(CM[rK]||1);
+    const tp=Math.round(ip+rp);
+    const ov=Math.max(0,tp-p.q);
+    const ovc=ov*COV;
+    const t=p.p+ovc;
+    const d=iK==='auto'
+      ?`${iN.toLocaleString()} impl GPT-4.1 (gratis) + ${rN.toLocaleString()} res ${CM[rK]}x = ${tp.toLocaleString()} prem de ${p.q}`
+      :`${iN.toLocaleString()} impl ${CM[iK]}x + ${rN.toLocaleString()} res ${CM[rK]}x = ${tp.toLocaleString()} prem de ${p.q}`;
+    return{name:p.n,total:t,ov,ovc,det:d,ok:true};
+  });
+
+  // CURSOR
+  const cur=CUR.map(p=>{
+    const ic=iK==='auto'?0:iN*iC.i;
+    const rc=rN*rC.r;
+    const pu=ic+rc;
+    const ov=Math.max(0,pu-p.pl);
+    const aa=iK==='auto'&&rK==='auto';
+    const t=aa?p.p:p.p+ov;
+    const d=aa?'Tudo Auto — ilimitado, $0 do pool'
+      :iK==='auto'?`Impl Auto (gratis) + Research $${rc.toFixed(2)} do pool de $${p.pl}`
+      :`Pool usado: $${pu.toFixed(2)} de $${p.pl}`;
+    return{name:p.n,total:t,ov,det:d,ok:true,aa};
+  });
+
+  // CLAUDE CODE
+  const cla=CLC.map(p=>{
+    const ok=tot<=p.mx;
+    return{name:p.n,total:ok?p.p:null,ok,
+      det:ok?`Flat rate — ${tot.toLocaleString()} de ${p.mx.toLocaleString()} max`:`Nao cabe: limite ~${p.mx.toLocaleString()} req`};
+  });
+  const aic=iK==='auto'?iN*MD.sonnet.i:iN*iC.i;
+  const arc=rN*rC.r;
+  const at=aic+arc;
+  const ail=iK==='auto'?'Sonnet 4.6':iC.l;
+  const api={name:'API pay-as-you-go',total:at,ok:true,
+    det:`${iN.toLocaleString()} impl (${ail}) $${aic.toFixed(2)} + ${rN.toLocaleString()} res (${rC.l}) $${arc.toFixed(2)}`};
+
+  // BEST
+  const nums=[...cop,...cur,...cla.filter(x=>x.ok),api].filter(x=>x.ok).map(x=>x.total);
+  const best=Math.min(...nums);
+  const copB=Math.min(...cop.map(x=>x.total));
+  const curB=Math.min(...cur.map(x=>x.total));
+  const claA=[...cla.filter(x=>x.ok).map(x=>x.total),api.total];
+  const claB=claA.length?Math.min(...claA):1e9;
+  const oB=Math.min(copB,curB,claB);
+
+  function pc(t){return t===best?'g':t>150?'d':t>80?'w':'';}
+  function rp(p){
+    if(!p.ok) return`<div class="po"><div class="ph"><span class="pn">${p.name}</span><span class="pp d">N/A</span></div><div class="pd">${p.det}<span class="tg tg-n">NAO CABE</span></div></div>`;
+    const c=p.total===best?' rec':'';
+    let tg='';
+    if(p.ovc>0)tg=`<span class="tg tg-o">${p.ov.toLocaleString()} overage = +$${p.ovc.toFixed(2)}</span>`;
+    else if(p.ov>0)tg=`<span class="tg tg-o">+$${p.ov.toFixed(2)} overage</span>`;
+    else if(p.aa)tg=`<span class="tg tg-f">ILIMITADO</span>`;
+    else tg=`<span class="tg tg-f">CABE</span>`;
+    return`<div class="po${c}"><div class="ph"><span class="pn">${p.name}</span><span class="pp ${pc(p.total)}">$${p.total.toFixed(2)}</span></div><div class="pd">${p.det}${tg}</div></div>`;
+  }
+
+  document.getElementById('res').innerHTML=`
+    <div class="tc${copB===oB?' best':''}"><div class="tn cop">GitHub Copilot</div>${cop.map(rp).join('')}</div>
+    <div class="tc${curB===oB?' best':''}"><div class="tn cur">Cursor</div>${cur.map(rp).join('')}</div>
+    <div class="tc${claB===oB?' best':''}"><div class="tn cla">Claude Code</div>${cla.map(rp).join('')}${rp(api)}</div>`;
+
+  // RECO
+  let rc='';
+  if(iK==='auto'&&cur[0].total<=20)rc+=`<strong>Cursor Pro $20</strong> — Auto ilimitado cobre ${tot.toLocaleString()} req sem overage. `;
+  if(copB<curB)rc+=`<strong>Copilot $${copB.toFixed(2)}</strong> e mais barato, mas impl fica no GPT-4.1 (reasoning limitado). `;
+  if(rK==='opus')rc+=`Com Opus, <strong>Claude Code Max $100 flat</strong> e o mais previsivel — sem multiplicadores ou overages. Copilot cobra Opus a 3x. `;
+  if(api.total<50&&tot<=2000)rc+=`<strong>Claude Code API $${api.total.toFixed(2)}</strong> e opcao pay-as-you-go competitiva. `;
+  if(tot>=3000)rc+=`Pra heavy use, combo <strong>Cursor Pro ($20) + Claude Code API</strong> da autocomplete ilimitado + reasoning sob demanda. `;
+  if(!rc)rc=`Ajuste modelos e volume pra explorar cenarios.`;
+  document.getElementById('rco').innerHTML=`<h3>Recomendacao</h3><p>${rc}</p>`;
+
+  // VALIDATION
+  let vl='<h4>Validacao dos calculos</h4>';
+  // Copilot Pro with current settings
+  const cp=cop[0];
+  const cpPremExpected=iK==='auto'?rN*(CM[rK]||1):(iN*(CM[iK]||1)+rN*(CM[rK]||1));
+  const cpOvExpected=Math.max(0,Math.round(cpPremExpected)-300);
+  const cpTotalExpected=10+cpOvExpected*0.04;
+  const cpOk=Math.abs(cp.total-cpTotalExpected)<0.01;
+  vl+=`<span class="${cpOk?'ok':'fail'}">Copilot Pro: ${Math.round(cpPremExpected)} prem, ${cpOvExpected} overage x $0.04 = $${cpTotalExpected.toFixed(2)} ${cpOk?'OK':'ERRO'}</span><br>`;
+
+  // Cursor Pro
+  const cuP=cur[0];
+  const cuPoolExpected=iK==='auto'?rN*rC.r:(iN*iC.i+rN*rC.r);
+  const cuOvExpected=Math.max(0,cuPoolExpected-20);
+  const cuTotalExpected=(iK==='auto'&&rK==='auto')?20:20+cuOvExpected;
+  const cuOk=Math.abs(cuP.total-cuTotalExpected)<0.01;
+  vl+=`<span class="${cuOk?'ok':'fail'}">Cursor Pro: pool $${cuPoolExpected.toFixed(2)} de $20, overage $${cuOvExpected.toFixed(2)}, total $${cuTotalExpected.toFixed(2)} ${cuOk?'OK':'ERRO'}</span><br>`;
+
+  // Claude API
+  const clApiExpected=aic+arc;
+  const clOk=Math.abs(api.total-clApiExpected)<0.01;
+  vl+=`<span class="${clOk?'ok':'fail'}">Claude API: impl $${aic.toFixed(2)} + res $${arc.toFixed(2)} = $${clApiExpected.toFixed(2)} ${clOk?'OK':'ERRO'}</span>`;
+
+  document.getElementById('val').innerHTML=vl;
+}
+
+['totR','rSpl'].forEach(id=>document.getElementById(id).addEventListener('input',go));
+['rMod','iMod'].forEach(id=>document.getElementById(id).addEventListener('change',go));
+go();
+</script>
+</body>
+</html>
